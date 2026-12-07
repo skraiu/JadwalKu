@@ -1,0 +1,83 @@
+# JadwalKu
+
+Aplikasi desktop **JavaFX** untuk mencatat jadwal kuliah dan tugas, dengan pengingat tenggat.
+Dibuat sebagai Ujian Akhir Praktikum (UAP) mata kuliah Pemrograman Berorientasi Objek,
+S1 Sistem Informasi, Universitas Lampung (tema Smart City: *Smart Living*).
+
+**Nama:** Sekar Ayu Maheswari (2557052006)
+
+## Deskripsi Aplikasi
+
+Mahasiswa sering lupa jadwal kuliah atau terlambat mengumpulkan tugas karena catatannya tersebar.
+JadwalKu mengumpulkan keduanya dalam satu aplikasi dan memberi peringatan untuk tugas yang
+**terlewat, jatuh tempo hari ini, atau besok**.
+
+### Fitur
+- **Tugas:** tambah, tandai selesai, hapus; daftar diurutkan dari tenggat terdekat dengan warna sesuai status; banner pengingat tenggat.
+- **Jadwal Kuliah:** tambah dan hapus; daftar diurutkan menurut hari dan jam; banner jadwal kuliah hari ini.
+- **Validasi:** kolom kosong, format tanggal (`dd-MM-yyyy`), format jam (`HH:mm`), dan jam selesai yang tidak setelah jam mulai ditolak dengan pop-up `Alert`.
+
+## Struktur MVC
+
+| Lapisan | Package | Tanggung jawab |
+|---------|---------|----------------|
+| **Model** | `com.mycompany.jadwalku.model` | Data, aturan bisnis, dan validasi. Tidak mengenal JavaFX. |
+| **View** | `com.mycompany.jadwalku.view` | Komponen JavaFX (layout, form, tombol, daftar). Tanpa logika bisnis. |
+| **Controller** | `com.mycompany.jadwalku.controller` | Menerima klik tombol, memanggil Model, memperbarui View, menangani eksepsi. |
+
+`App.java` hanya merangkai Model, View, dan Controller.
+
+```
+src/
+├── main/java/com/mycompany/jadwalku/
+│   ├── App.java
+│   ├── model/        Kegiatan, Tugas, JadwalKuliah, WaktuKuliah, Hari, StatusTenggat,
+│   │                 PengelolaKegiatan, PengelolaTugas, PengelolaJadwal, DataContoh
+│   ├── view/         MainView, TugasView, JadwalView, PesanDialog, BarisForm, GayaTampilan
+│   └── controller/   TugasController, JadwalController
+└── test/java/com/mycompany/jadwalku/model/
+    ├── TugasTest.java
+    ├── PengelolaTugasTest.java
+    └── PengelolaJadwalTest.java
+```
+
+### Konsep PBO yang diterapkan
+- **Encapsulation:** semua atribut `private`, diakses lewat getter.
+- **Inheritance:** `Tugas` dan `JadwalKuliah` mewarisi `Kegiatan`; `PengelolaTugas` dan `PengelolaJadwal` mewarisi `PengelolaKegiatan`.
+- **Polymorphism:** `tampilkanInfo()` ditulis ulang (override) di tiap subclass.
+- **Abstraction:** `Kegiatan` dan `PengelolaKegiatan` adalah class abstrak.
+- **Penanganan eksepsi:** `IllegalArgumentException` dari Model dan `DateTimeParseException` ditangkap di Controller.
+
+## Cara Menjalankan
+
+Prasyarat: JDK 17 atau lebih baru dan Maven (sudah termasuk di NetBeans).
+
+```
+mvn javafx:run
+```
+
+Di NetBeans: klik kanan proyek lalu **Run**.
+
+## Cara Menjalankan Pengujian
+
+Pengujian memakai **JUnit 5** dengan pola Arrange-Act-Assert pada lapisan Model
+(skenario normal, kasus batas, dan exception).
+
+```
+mvn test
+```
+
+Di NetBeans: klik kanan proyek lalu **Test**.
+
+## Catatan Refactoring dan Code Review
+
+Hasil review kode dari versi sebelumnya (program terminal dan GUI satu file) dan perbaikannya:
+
+| Temuan (code smell) | Perbaikan |
+|---------------------|-----------|
+| God Class: satu class `App` mengurus tampilan, data, dan validasi | Dipecah menjadi Model, View, dan Controller |
+| Long Parameter List: `tambahJadwal` menerima 6 parameter | Hari dan jam dibungkus menjadi object `WaktuKuliah` (4 parameter) |
+| Duplicated Code: logika hapus dan pencarian id ditulis dua kali | Dipindah ke `PengelolaKegiatan` |
+| Magic number dan magic string | Diganti konstanta bernama dan enum (`Hari`, `StatusTenggat`) |
+| Dead Code: program menu terminal, method cetak di Model, setter yang tidak dipakai | Dihapus |
+| Duplicated Code: kode pop-up dan penyusunan form diulang | Dipusatkan di `PesanDialog` dan `BarisForm` |
