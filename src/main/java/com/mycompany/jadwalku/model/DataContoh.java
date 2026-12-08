@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 /**
- * Mengisi data contoh agar aplikasi tidak kosong saat pertama dibuka.
+ * Membuat data contoh agar aplikasi tidak kosong saat pertama kali dibuka.
  */
 public final class DataContoh {
     private static final long KEMARIN = -1;
@@ -14,15 +14,17 @@ public final class DataContoh {
     }
 
     /**
-     * Mengisi pengelola dengan tugas dan jadwal contoh.
+     * Membuat data aplikasi berisi tugas dan jadwal contoh.
      *
-     * @param pengelolaTugas pengelola tugas yang diisi
-     * @param pengelolaJadwal pengelola jadwal yang diisi
+     * @return data contoh
      */
-    public static void isi(PengelolaTugas pengelolaTugas, PengelolaJadwal pengelolaJadwal) {
+    public static DataAplikasi buat() {
+        PengelolaTugas pengelolaTugas = new PengelolaTugas();
+        PengelolaJadwal pengelolaJadwal = new PengelolaJadwal();
         LocalDate hariIni = LocalDate.now();
         isiTugas(pengelolaTugas, hariIni);
         isiJadwal(pengelolaJadwal, Hari.dari(hariIni.getDayOfWeek()));
+        return new DataAplikasi(pengelolaTugas, pengelolaJadwal);
     }
 
     private static void isiTugas(PengelolaTugas pengelola, LocalDate hariIni) {

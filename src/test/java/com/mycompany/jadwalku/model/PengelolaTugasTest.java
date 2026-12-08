@@ -88,4 +88,44 @@ public class PengelolaTugasTest {
         assertTrue(pengelola.getDaftar().isEmpty());
         assertFalse(pengelola.hapus(tugas.getId()));
     }
+
+    @Test
+    void ubahTugasMengubahDataDanMempertahankanId() {
+        Tugas lama = pengelola.tambahTugas("PBO", "Kuis", HARI_INI);
+
+        boolean berhasil = pengelola.ubahTugas(lama.getId(), "Basis Data", "Laporan", HARI_INI.plusDays(3));
+
+        Tugas baru = pengelola.getDaftar().get(0);
+        assertTrue(berhasil);
+        assertEquals(lama.getId(), baru.getId());
+        assertEquals("Basis Data", baru.getMataKuliah());
+        assertEquals("Laporan", baru.getNamaTugas());
+        assertEquals(HARI_INI.plusDays(3), baru.getTenggat());
+        assertEquals(1, pengelola.getDaftar().size());
+    }
+
+    @Test
+    void ubahTugasMempertahankanStatusSelesai() {
+        Tugas lama = pengelola.tambahTugas("PBO", "Kuis", HARI_INI);
+        pengelola.tandaiSelesai(lama.getId());
+
+        pengelola.ubahTugas(lama.getId(), "PBO", "Kuis Revisi", HARI_INI);
+
+        assertTrue(pengelola.getDaftar().get(0).isSelesai());
+    }
+
+    @Test
+    void ubahTugasGagalUntukIdYangTidakAda() {
+        assertFalse(pengelola.ubahTugas(99, "PBO", "Kuis", HARI_INI));
+    }
+
+    @Test
+    void ubahTugasDenganDataKosongMelemparExceptionDanDataLamaUtuh() {
+        Tugas lama = pengelola.tambahTugas("PBO", "Kuis", HARI_INI);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> pengelola.ubahTugas(lama.getId(), "PBO", "", HARI_INI));
+
+        assertEquals("Kuis", pengelola.getDaftar().get(0).getNamaTugas());
+    }
 }

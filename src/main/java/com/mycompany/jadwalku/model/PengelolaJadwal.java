@@ -8,6 +8,8 @@ import java.util.List;
  * Mengelola kumpulan jadwal kuliah.
  */
 public class PengelolaJadwal extends PengelolaKegiatan<JadwalKuliah> {
+    private static final long serialVersionUID = 1L;
+
     private static final Comparator<JadwalKuliah> URUTAN_HARI_DAN_JAM =
             Comparator.comparing((JadwalKuliah jadwal) -> jadwal.getWaktu().getHari())
                     .thenComparing(jadwal -> jadwal.getWaktu().getJamMulai());
@@ -26,6 +28,24 @@ public class PengelolaJadwal extends PengelolaKegiatan<JadwalKuliah> {
         JadwalKuliah jadwal = new JadwalKuliah(idBerikutnya(), mataKuliah, waktu, ruangan, dosen);
         simpan(jadwal);
         return jadwal;
+    }
+
+    /**
+     * Mengubah data jadwal kuliah.
+     *
+     * @param id id jadwal yang diubah
+     * @param mataKuliah nama mata kuliah baru
+     * @param waktu waktu pelaksanaan baru
+     * @param ruangan nama ruangan baru
+     * @param dosen nama dosen baru
+     * @return true jika jadwal ditemukan dan diubah
+     * @throws IllegalArgumentException jika ada data baru yang tidak valid (data lama tidak berubah)
+     */
+    public boolean ubahJadwal(int id, String mataKuliah, WaktuKuliah waktu, String ruangan, String dosen) {
+        if (cariBerdasarkanId(id).isEmpty()) {
+            return false;
+        }
+        return ganti(new JadwalKuliah(id, mataKuliah, waktu, ruangan, dosen));
     }
 
     /**

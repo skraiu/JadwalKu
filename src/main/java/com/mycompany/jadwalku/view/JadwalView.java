@@ -19,14 +19,19 @@ import javafx.scene.layout.VBox;
  * Tampilan halaman Jadwal Kuliah. Hanya mengatur komponen dan teks di layar;
  * semua aturan dan perhitungan ada di Model.
  */
-public class JadwalView {
+public final class JadwalView {
+    private static final String TEKS_TOMBOL_TAMBAH = "Tambah Jadwal";
+    private static final String TEKS_TOMBOL_SIMPAN = "Simpan Perubahan";
+
     private final TextField tfMataKuliah = new TextField();
     private final ComboBox<Hari> cbHari = new ComboBox<>();
     private final TextField tfJamMulai = new TextField();
     private final TextField tfJamSelesai = new TextField();
     private final TextField tfRuangan = new TextField();
     private final TextField tfDosen = new TextField();
-    private final Button btnTambah = new Button("Tambah Jadwal");
+    private final Button btnSimpan = new Button(TEKS_TOMBOL_TAMBAH);
+    private final Button btnBatal = new Button("Batal Edit");
+    private final Button btnEdit = new Button("Edit Jadwal");
     private final Button btnHapus = new Button("Hapus Jadwal");
     private final Label labelHariIni = new Label();
     private final ListView<JadwalKuliah> listJadwal = new ListView<>();
@@ -70,9 +75,12 @@ public class JadwalView {
     }
 
     private HBox buatTombol() {
-        btnTambah.setStyle(GayaTampilan.tombol(GayaTampilan.WARNA_BIRU));
+        btnSimpan.setStyle(GayaTampilan.tombol(GayaTampilan.WARNA_BIRU));
+        btnBatal.setStyle(GayaTampilan.tombol(GayaTampilan.WARNA_ABU));
+        btnEdit.setStyle(GayaTampilan.tombol(GayaTampilan.WARNA_ORANYE));
         btnHapus.setStyle(GayaTampilan.tombol(GayaTampilan.WARNA_MERAH));
-        return new HBox(GayaTampilan.JARAK_TOMBOL, btnTambah, btnHapus);
+        tampilkanModeEdit(false);
+        return new HBox(GayaTampilan.JARAK_TOMBOL, btnSimpan, btnBatal, btnEdit, btnHapus);
     }
 
     /**
@@ -148,12 +156,31 @@ public class JadwalView {
     }
 
     /**
-     * Mengambil tombol Tambah agar Controller dapat memasang aksinya.
+     * Mengambil tombol Tambah/Simpan agar Controller dapat memasang aksinya.
+     * Teksnya berubah menjadi "Simpan Perubahan" saat mode edit.
      *
-     * @return tombol Tambah Jadwal
+     * @return tombol Tambah Jadwal atau Simpan Perubahan
      */
-    public Button getBtnTambah() {
-        return btnTambah;
+    public Button getBtnSimpan() {
+        return btnSimpan;
+    }
+
+    /**
+     * Mengambil tombol Batal Edit agar Controller dapat memasang aksinya.
+     *
+     * @return tombol Batal Edit
+     */
+    public Button getBtnBatal() {
+        return btnBatal;
+    }
+
+    /**
+     * Mengambil tombol Edit agar Controller dapat memasang aksinya.
+     *
+     * @return tombol Edit Jadwal
+     */
+    public Button getBtnEdit() {
+        return btnEdit;
     }
 
     /**
@@ -174,6 +201,31 @@ public class JadwalView {
         tfJamSelesai.clear();
         tfRuangan.clear();
         tfDosen.clear();
+    }
+
+    /**
+     * Mengisi kolom isian dengan data sebuah jadwal agar dapat diedit.
+     *
+     * @param jadwal jadwal yang akan diedit
+     */
+    public void isiForm(JadwalKuliah jadwal) {
+        tfMataKuliah.setText(jadwal.getMataKuliah());
+        cbHari.setValue(jadwal.getWaktu().getHari());
+        tfJamMulai.setText(jadwal.getWaktu().getJamMulai().toString());
+        tfJamSelesai.setText(jadwal.getWaktu().getJamSelesai().toString());
+        tfRuangan.setText(jadwal.getRuangan());
+        tfDosen.setText(jadwal.getDosen());
+    }
+
+    /**
+     * Mengubah tampilan tombol sesuai mode: tambah atau edit.
+     *
+     * @param modeEdit true jika sedang mengedit jadwal
+     */
+    public void tampilkanModeEdit(boolean modeEdit) {
+        btnSimpan.setText(modeEdit ? TEKS_TOMBOL_SIMPAN : TEKS_TOMBOL_TAMBAH);
+        btnBatal.setVisible(modeEdit);
+        btnBatal.setManaged(modeEdit);
     }
 
     /**

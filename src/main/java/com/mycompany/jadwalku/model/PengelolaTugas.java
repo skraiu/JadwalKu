@@ -10,6 +10,8 @@ import java.util.Optional;
  * Mengelola kumpulan tugas, termasuk pengingat tenggat.
  */
 public class PengelolaTugas extends PengelolaKegiatan<Tugas> {
+    private static final long serialVersionUID = 1L;
+
 
     /**
      * Menambah tugas baru.
@@ -24,6 +26,28 @@ public class PengelolaTugas extends PengelolaKegiatan<Tugas> {
         Tugas tugas = new Tugas(idBerikutnya(), mataKuliah, namaTugas, tenggat);
         simpan(tugas);
         return tugas;
+    }
+
+    /**
+     * Mengubah data tugas. Status selesai tugas dipertahankan.
+     *
+     * @param id id tugas yang diubah
+     * @param mataKuliah nama mata kuliah baru
+     * @param namaTugas nama tugas baru
+     * @param tenggat tenggat baru
+     * @return true jika tugas ditemukan dan diubah
+     * @throws IllegalArgumentException jika ada data baru yang kosong (data lama tidak berubah)
+     */
+    public boolean ubahTugas(int id, String mataKuliah, String namaTugas, LocalDate tenggat) {
+        Optional<Tugas> lama = cariBerdasarkanId(id);
+        if (lama.isEmpty()) {
+            return false;
+        }
+        Tugas baru = new Tugas(id, mataKuliah, namaTugas, tenggat);
+        if (lama.get().isSelesai()) {
+            baru.tandaiSelesai();
+        }
+        return ganti(baru);
     }
 
     /**

@@ -10,6 +10,8 @@ final class GayaTampilan {
     static final String WARNA_BIRU = "#2563eb";
     static final String WARNA_HIJAU = "#16a34a";
     static final String WARNA_MERAH = "#dc2626";
+    static final String WARNA_ORANYE = "#d97706";
+    static final String WARNA_ABU = "#64748b";
 
     static final String WARNA_TEKS_BIASA = "#0f172a";
     static final String WARNA_TEKS_SELESAI = "#94a3b8";

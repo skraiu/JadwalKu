@@ -1,10 +1,14 @@
 package com.mycompany.jadwalku.model;
 
+import java.io.Serializable;
+
 /**
  * Induk dari semua kegiatan mahasiswa (jadwal kuliah dan tugas).
  * Menyimpan data yang dimiliki bersama, yaitu id dan mata kuliah.
  */
-public abstract class Kegiatan {
+public abstract class Kegiatan implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private final int id;
     private final String mataKuliah;
 
@@ -51,6 +55,22 @@ public abstract class Kegiatan {
             throw new IllegalArgumentException(namaKolom + " tidak boleh kosong.");
         }
         return nilai.trim();
+    }
+
+    /**
+     * Memeriksa bahwa sebuah teks tidak kosong dan tidak mengandung angka.
+     *
+     * @param nilai teks yang diperiksa
+     * @param namaKolom nama kolom yang dipakai pada pesan kesalahan
+     * @return teks yang sudah dirapikan (tanpa spasi di awal dan akhir)
+     * @throws IllegalArgumentException jika teks kosong atau mengandung angka
+     */
+    protected static String validasiNama(String nilai, String namaKolom) {
+        String rapi = validasiTeks(nilai, namaKolom);
+        if (rapi.chars().anyMatch(Character::isDigit)) {
+            throw new IllegalArgumentException(namaKolom + " tidak boleh mengandung angka.");
+        }
+        return rapi;
     }
 
     /**

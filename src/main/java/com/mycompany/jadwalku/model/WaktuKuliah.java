@@ -1,12 +1,15 @@
 package com.mycompany.jadwalku.model;
 
+import java.io.Serializable;
 import java.time.LocalTime;
 
 /**
  * Waktu pelaksanaan kuliah: hari, jam mulai, dan jam selesai.
  * Dibuat sebagai satu object agar parameter {@link JadwalKuliah} tidak terlalu banyak.
  */
-public class WaktuKuliah {
+public class WaktuKuliah implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private final Hari hari;
     private final LocalTime jamMulai;
     private final LocalTime jamSelesai;

@@ -1,5 +1,6 @@
 package com.mycompany.jadwalku.model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -12,8 +13,10 @@ import java.util.Optional;
  *
  * @param <T> jenis kegiatan yang dikelola
  */
-public abstract class PengelolaKegiatan<T extends Kegiatan> {
-    private final List<T> daftar = new ArrayList<>();
+public abstract class PengelolaKegiatan<T extends Kegiatan> implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    private final ArrayList<T> daftar = new ArrayList<>();
     private int idBerikutnya = 1;
 
     /**
@@ -43,6 +46,18 @@ public abstract class PengelolaKegiatan<T extends Kegiatan> {
      */
     protected Optional<T> cariBerdasarkanId(int id) {
         return daftar.stream().filter(kegiatan -> kegiatan.getId() == id).findFirst();
+    }
+
+    /**
+     * Mengganti kegiatan lama dengan kegiatan baru yang memiliki id yang sama.
+     *
+     * @param pengganti kegiatan baru
+     * @return true jika kegiatan dengan id tersebut ditemukan dan diganti
+     */
+    protected boolean ganti(T pengganti) {
+        boolean ditemukan = cariBerdasarkanId(pengganti.getId()).isPresent();
+        daftar.replaceAll(kegiatan -> kegiatan.getId() == pengganti.getId() ? pengganti : kegiatan);
+        return ditemukan;
     }
 
     /**

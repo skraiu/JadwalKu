@@ -19,11 +19,16 @@ import javafx.scene.layout.VBox;
  * Tampilan halaman Tugas. Hanya mengatur komponen dan teks di layar;
  * semua aturan dan perhitungan ada di Model.
  */
-public class TugasView {
+public final class TugasView {
+    private static final String TEKS_TOMBOL_TAMBAH = "Tambah Tugas";
+    private static final String TEKS_TOMBOL_SIMPAN = "Simpan Perubahan";
+
     private final TextField tfMataKuliah = new TextField();
     private final TextField tfNamaTugas = new TextField();
     private final TextField tfTenggat = new TextField();
-    private final Button btnTambah = new Button("Tambah Tugas");
+    private final Button btnSimpan = new Button(TEKS_TOMBOL_TAMBAH);
+    private final Button btnBatal = new Button("Batal Edit");
+    private final Button btnEdit = new Button("Edit Tugas");
     private final Button btnSelesai = new Button("Tandai Selesai");
     private final Button btnHapus = new Button("Hapus Tugas");
     private final Label labelPengingat = new Label();
@@ -62,10 +67,13 @@ public class TugasView {
     }
 
     private HBox buatTombol() {
-        btnTambah.setStyle(GayaTampilan.tombol(GayaTampilan.WARNA_BIRU));
+        btnSimpan.setStyle(GayaTampilan.tombol(GayaTampilan.WARNA_BIRU));
+        btnBatal.setStyle(GayaTampilan.tombol(GayaTampilan.WARNA_ABU));
+        btnEdit.setStyle(GayaTampilan.tombol(GayaTampilan.WARNA_ORANYE));
         btnSelesai.setStyle(GayaTampilan.tombol(GayaTampilan.WARNA_HIJAU));
         btnHapus.setStyle(GayaTampilan.tombol(GayaTampilan.WARNA_MERAH));
-        return new HBox(GayaTampilan.JARAK_TOMBOL, btnTambah, btnSelesai, btnHapus);
+        tampilkanModeEdit(false);
+        return new HBox(GayaTampilan.JARAK_TOMBOL, btnSimpan, btnBatal, btnEdit, btnSelesai, btnHapus);
     }
 
     private void siapkanDaftar() {
@@ -145,12 +153,31 @@ public class TugasView {
     }
 
     /**
-     * Mengambil tombol Tambah agar Controller dapat memasang aksinya.
+     * Mengambil tombol Tambah/Simpan agar Controller dapat memasang aksinya.
+     * Teksnya berubah menjadi "Simpan Perubahan" saat mode edit.
      *
-     * @return tombol Tambah Tugas
+     * @return tombol Tambah Tugas atau Simpan Perubahan
      */
-    public Button getBtnTambah() {
-        return btnTambah;
+    public Button getBtnSimpan() {
+        return btnSimpan;
+    }
+
+    /**
+     * Mengambil tombol Batal Edit agar Controller dapat memasang aksinya.
+     *
+     * @return tombol Batal Edit
+     */
+    public Button getBtnBatal() {
+        return btnBatal;
+    }
+
+    /**
+     * Mengambil tombol Edit agar Controller dapat memasang aksinya.
+     *
+     * @return tombol Edit Tugas
+     */
+    public Button getBtnEdit() {
+        return btnEdit;
     }
 
     /**
@@ -178,6 +205,28 @@ public class TugasView {
         tfMataKuliah.clear();
         tfNamaTugas.clear();
         tfTenggat.clear();
+    }
+
+    /**
+     * Mengisi kolom isian dengan data sebuah tugas agar dapat diedit.
+     *
+     * @param tugas tugas yang akan diedit
+     */
+    public void isiForm(Tugas tugas) {
+        tfMataKuliah.setText(tugas.getMataKuliah());
+        tfNamaTugas.setText(tugas.getNamaTugas());
+        tfTenggat.setText(tugas.getTenggatTeks());
+    }
+
+    /**
+     * Mengubah tampilan tombol sesuai mode: tambah atau edit.
+     *
+     * @param modeEdit true jika sedang mengedit tugas
+     */
+    public void tampilkanModeEdit(boolean modeEdit) {
+        btnSimpan.setText(modeEdit ? TEKS_TOMBOL_SIMPAN : TEKS_TOMBOL_TAMBAH);
+        btnBatal.setVisible(modeEdit);
+        btnBatal.setManaged(modeEdit);
     }
 
     /**

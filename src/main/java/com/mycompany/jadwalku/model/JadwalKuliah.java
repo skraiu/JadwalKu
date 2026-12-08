@@ -4,6 +4,8 @@ package com.mycompany.jadwalku.model;
  * Jadwal kuliah. Mewarisi id dan mata kuliah dari {@link Kegiatan}.
  */
 public class JadwalKuliah extends Kegiatan {
+    private static final long serialVersionUID = 1L;
+
     private final WaktuKuliah waktu;
     private final String ruangan;
     private final String dosen;
@@ -16,7 +18,7 @@ public class JadwalKuliah extends Kegiatan {
      * @param waktu waktu pelaksanaan, tidak boleh null
      * @param ruangan nama ruangan, tidak boleh kosong
      * @param dosen nama dosen, tidak boleh kosong
-     * @throws IllegalArgumentException jika ada data yang kosong
+     * @throws IllegalArgumentException jika ada data yang kosong atau nama dosen mengandung angka
      */
     public JadwalKuliah(int id, String mataKuliah, WaktuKuliah waktu, String ruangan, String dosen) {
         super(id, mataKuliah);
@@ -25,7 +27,7 @@ public class JadwalKuliah extends Kegiatan {
         }
         this.waktu = waktu;
         this.ruangan = validasiTeks(ruangan, "Ruangan");
-        this.dosen = validasiTeks(dosen, "Dosen");
+        this.dosen = validasiNama(dosen, "Dosen");
     }
 
     /**

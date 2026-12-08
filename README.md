@@ -13,9 +13,15 @@ JadwalKu mengumpulkan keduanya dalam satu aplikasi dan memberi peringatan untuk 
 **terlewat, jatuh tempo hari ini, atau besok**.
 
 ### Fitur
-- **Tugas:** tambah, tandai selesai, hapus; daftar diurutkan dari tenggat terdekat dengan warna sesuai status; banner pengingat tenggat.
-- **Jadwal Kuliah:** tambah dan hapus; daftar diurutkan menurut hari dan jam; banner jadwal kuliah hari ini.
-- **Validasi:** kolom kosong, format tanggal (`dd-MM-yyyy`), format jam (`HH:mm`), dan jam selesai yang tidak setelah jam mulai ditolak dengan pop-up `Alert`.
+- **Tugas:** tambah, **edit**, tandai selesai, hapus; daftar diurutkan dari tenggat terdekat dengan warna sesuai status; banner pengingat tenggat.
+- **Jadwal Kuliah:** tambah, **edit**, dan hapus; daftar diurutkan menurut hari dan jam; banner jadwal kuliah hari ini.
+- **Penyimpanan data:** setiap perubahan otomatis disimpan ke berkas, dan dimuat kembali saat aplikasi dibuka (object serialization). Lokasi berkas: folder `JadwalKu` di folder rumah pengguna, file `data.dat`. Hapus folder itu untuk mengembalikan data awal.
+- **Validasi:** kolom kosong, **nama dosen yang mengandung angka**, format tanggal (`dd-MM-yyyy`), format jam (`HH:mm`), dan jam selesai yang tidak setelah jam mulai ditolak dengan pop-up `Alert`.
+
+### Cara Memakai Fitur Edit
+1. Klik satu tugas atau jadwal pada daftar.
+2. Klik **Edit Tugas** atau **Edit Jadwal**. Data muncul di form dan tombol berubah menjadi **Simpan Perubahan**.
+3. Ubah isi form lalu klik **Simpan Perubahan**, atau klik **Batal Edit** untuk membatalkan.
 
 ## Struktur MVC
 
@@ -32,13 +38,15 @@ src/
 ├── main/java/com/mycompany/jadwalku/
 │   ├── App.java
 │   ├── model/        Kegiatan, Tugas, JadwalKuliah, WaktuKuliah, Hari, StatusTenggat,
-│   │                 PengelolaKegiatan, PengelolaTugas, PengelolaJadwal, DataContoh
+│   │                 PengelolaKegiatan, PengelolaTugas, PengelolaJadwal,
+│   │                 DataAplikasi, PenyimpananData, DataContoh
 │   ├── view/         MainView, TugasView, JadwalView, PesanDialog, BarisForm, GayaTampilan
 │   └── controller/   TugasController, JadwalController
 └── test/java/com/mycompany/jadwalku/model/
     ├── TugasTest.java
     ├── PengelolaTugasTest.java
-    └── PengelolaJadwalTest.java
+    ├── PengelolaJadwalTest.java
+    └── PenyimpananDataTest.java
 ```
 
 ### Konsep PBO yang diterapkan
@@ -46,7 +54,8 @@ src/
 - **Inheritance:** `Tugas` dan `JadwalKuliah` mewarisi `Kegiatan`; `PengelolaTugas` dan `PengelolaJadwal` mewarisi `PengelolaKegiatan`.
 - **Polymorphism:** `tampilkanInfo()` ditulis ulang (override) di tiap subclass.
 - **Abstraction:** `Kegiatan` dan `PengelolaKegiatan` adalah class abstrak.
-- **Penanganan eksepsi:** `IllegalArgumentException` dari Model dan `DateTimeParseException` ditangkap di Controller.
+- **Penanganan eksepsi:** `IllegalArgumentException` dari Model dan `DateTimeParseException` ditangkap di Controller; `IOException` saat membaca atau menulis berkas ditangani di `App`.
+- **File I/O dan serialization:** `PenyimpananData` menyimpan dan memuat object `DataAplikasi` (class model implements `Serializable`).
 
 ## Cara Menjalankan
 
@@ -61,7 +70,7 @@ Di NetBeans: klik kanan proyek lalu **Run**.
 ## Cara Menjalankan Pengujian
 
 Pengujian memakai **JUnit 5** dengan pola Arrange-Act-Assert pada lapisan Model
-(skenario normal, kasus batas, dan exception).
+(skenario normal, kasus batas, dan exception), termasuk pengujian validasi dosen, edit data, serta simpan dan muat berkas.
 
 ```
 mvn test

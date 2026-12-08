@@ -1,6 +1,7 @@
 package com.mycompany.jadwalku.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -83,5 +84,57 @@ public class PengelolaJadwalTest {
         assertEquals(Hari.SENIN, Hari.dari(DayOfWeek.MONDAY));
         assertEquals(Hari.MINGGU, Hari.dari(DayOfWeek.SUNDAY));
         assertEquals("Jumat", Hari.JUMAT.getLabel());
+    }
+
+    @Test
+    void dosenMengandungAngkaMelemparException() {
+        WaktuKuliah waktuKuliah = waktu(Hari.SENIN, "08:00", "09:40");
+
+        IllegalArgumentException kesalahan = assertThrows(IllegalArgumentException.class,
+                () -> pengelola.tambahJadwal("PBO", waktuKuliah, "Lab 1", "Budi123"));
+
+        assertEquals("Dosen tidak boleh mengandung angka.", kesalahan.getMessage());
+        assertTrue(pengelola.getDaftar().isEmpty());
+    }
+
+    @Test
+    void dosenDenganGelarDanTitikDiterima() {
+        JadwalKuliah jadwal = pengelola.tambahJadwal("PBO", waktu(Hari.SENIN, "08:00", "09:40"),
+                "Lab 1", "Dr. Budi Santoso, M.Kom.");
+
+        assertEquals("Dr. Budi Santoso, M.Kom.", jadwal.getDosen());
+    }
+
+    @Test
+    void ubahJadwalMengubahDataDanMempertahankanId() {
+        JadwalKuliah lama = pengelola.tambahJadwal("PBO", waktu(Hari.SENIN, "08:00", "09:40"), "Lab 1", "Dosen A");
+
+        boolean berhasil = pengelola.ubahJadwal(lama.getId(), "Basis Data",
+                waktu(Hari.KAMIS, "13:00", "14:40"), "B2", "Dosen B");
+
+        JadwalKuliah baru = pengelola.getDaftar().get(0);
+        assertTrue(berhasil);
+        assertEquals(lama.getId(), baru.getId());
+        assertEquals("Basis Data", baru.getMataKuliah());
+        assertEquals(Hari.KAMIS, baru.getWaktu().getHari());
+        assertEquals("Dosen B", baru.getDosen());
+    }
+
+    @Test
+    void ubahJadwalGagalUntukIdYangTidakAda() {
+        WaktuKuliah waktuKuliah = waktu(Hari.SENIN, "08:00", "09:40");
+
+        assertFalse(pengelola.ubahJadwal(99, "PBO", waktuKuliah, "Lab 1", "Dosen A"));
+    }
+
+    @Test
+    void ubahJadwalDenganDosenBerangkaDitolakDanDataLamaUtuh() {
+        JadwalKuliah lama = pengelola.tambahJadwal("PBO", waktu(Hari.SENIN, "08:00", "09:40"), "Lab 1", "Dosen A");
+        WaktuKuliah waktuBaru = waktu(Hari.RABU, "10:00", "11:40");
+
+        assertThrows(IllegalArgumentException.class,
+                () -> pengelola.ubahJadwal(lama.getId(), "PBO", waktuBaru, "Lab 1", "Dosen 7"));
+
+        assertEquals("Dosen A", pengelola.getDaftar().get(0).getDosen());
     }
 }

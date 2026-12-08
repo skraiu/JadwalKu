@@ -8,6 +8,8 @@ import java.time.temporal.ChronoUnit;
  * Tugas kuliah dengan tenggat. Mewarisi id dan mata kuliah dari {@link Kegiatan}.
  */
 public class Tugas extends Kegiatan {
+    private static final long serialVersionUID = 1L;
+
     private static final DateTimeFormatter FORMAT_TANGGAL = DateTimeFormatter.ofPattern("dd-MM-yyyy");
     private static final long SISA_HARI_BESOK = 1;
 
@@ -49,6 +51,15 @@ public class Tugas extends Kegiatan {
      */
     public LocalDate getTenggat() {
         return tenggat;
+    }
+
+    /**
+     * Mengambil tenggat dalam bentuk teks.
+     *
+     * @return tenggat berformat dd-MM-yyyy
+     */
+    public String getTenggatTeks() {
+        return tenggat.format(FORMAT_TANGGAL);
     }
 
     /**
@@ -130,7 +141,7 @@ public class Tugas extends Kegiatan {
      */
     public String tampilkanInfo(LocalDate hariIni) {
         return "[" + getId() + "] " + namaTugas + " (" + getMataKuliah() + ")"
-                + " | Tenggat: " + tenggat.format(FORMAT_TANGGAL)
+                + " | Tenggat: " + getTenggatTeks()
                 + " | " + getKeterangan(hariIni);
     }
 
