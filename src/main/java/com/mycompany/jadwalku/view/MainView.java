@@ -7,9 +7,7 @@ import javafx.scene.control.TabPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
-/**
- * Tampilan utama aplikasi: header di atas dan dua tab (Tugas dan Jadwal Kuliah).
- */
+
 public class MainView {
     private static final String STYLE_HEADER =
             "-fx-background-color: " + GayaTampilan.WARNA_HEADER + "; -fx-padding: 18 24 18 24;";
@@ -19,12 +17,7 @@ public class MainView {
 
     private final VBox root;
 
-    /**
-     * Menyusun jendela utama dari dua halaman.
-     *
-     * @param tugasView halaman Tugas
-     * @param jadwalView halaman Jadwal Kuliah
-     */
+    
     public MainView(TugasView tugasView, JadwalView jadwalView) {
         TabPane tabPane = new TabPane(
                 buatTab("Tugas", tugasView.getRoot()),
@@ -49,11 +42,7 @@ public class MainView {
         return tab;
     }
 
-    /**
-     * Mengambil layout utama jendela untuk dipasang ke Scene.
-     *
-     * @return layout utama
-     */
+   
     public VBox getRoot() {
         return root;
     }

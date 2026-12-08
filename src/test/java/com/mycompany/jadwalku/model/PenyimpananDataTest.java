@@ -17,7 +17,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * Pengujian {@link PenyimpananData}: data harus bisa disimpan lalu dimuat kembali.
+ * @author sekarayumaheswari
  */
 public class PenyimpananDataTest {
     private static final LocalDate HARI_INI = LocalDate.of(2026, 12, 7);

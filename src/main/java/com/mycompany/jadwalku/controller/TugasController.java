@@ -11,9 +11,8 @@ import java.time.format.ResolverStyle;
 import java.util.function.Consumer;
 
 /**
- * Penghubung antara {@link TugasView} dan {@link PengelolaTugas}.
- * Menerima aksi tombol, meneruskannya ke Model, memperbarui tampilan,
- * dan memicu penyimpanan data setiap kali ada perubahan.
+ * 
+ * @author sekarayumaheswari
  */
 public class TugasController {
     private static final DateTimeFormatter FORMAT_TANGGAL =
@@ -25,13 +24,7 @@ public class TugasController {
     private final Runnable simpanData;
     private Tugas tugasDiedit;
 
-    /**
-     * Menghubungkan View dengan Model dan menampilkan data awal.
-     *
-     * @param model pengelola tugas
-     * @param view tampilan halaman Tugas
-     * @param simpanData aksi yang dijalankan setelah data berubah untuk menyimpan ke berkas
-     */
+   
     public TugasController(PengelolaTugas model, TugasView view, Runnable simpanData) {
         this.model = model;
         this.view = view;

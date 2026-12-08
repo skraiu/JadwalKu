@@ -3,8 +3,8 @@ package com.mycompany.jadwalku.model;
 import java.time.DayOfWeek;
 
 /**
- * Nama hari dalam bahasa Indonesia yang dipakai pada jadwal kuliah.
- * Urutan konstanta (Senin sampai Minggu) dipakai untuk mengurutkan jadwal.
+ * 
+ * @author sekarayumaheswari
  */
 public enum Hari {
     SENIN("Senin", DayOfWeek.MONDAY),
@@ -23,22 +23,12 @@ public enum Hari {
         this.dayOfWeek = dayOfWeek;
     }
 
-    /**
-     * Mengambil nama hari dalam bahasa Indonesia.
-     *
-     * @return nama hari, misalnya "Senin"
-     */
+   
     public String getLabel() {
         return label;
     }
 
-    /**
-     * Mencari Hari yang sesuai dengan hari standar java.time.
-     *
-     * @param dayOfWeek hari menurut java.time
-     * @return Hari yang sesuai
-     * @throws IllegalArgumentException jika hari tidak dikenal
-     */
+   
     public static Hari dari(DayOfWeek dayOfWeek) {
         for (Hari hari : values()) {
             if (hari.dayOfWeek == dayOfWeek) {
@@ -48,11 +38,7 @@ public enum Hari {
         throw new IllegalArgumentException("Hari tidak dikenal: " + dayOfWeek);
     }
 
-    /**
-     * Teks yang ditampilkan pada pilihan hari di antarmuka.
-     *
-     * @return nama hari dalam bahasa Indonesia
-     */
+    
     @Override
     public String toString() {
         return label;

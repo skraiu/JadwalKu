@@ -10,7 +10,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
- * Pengujian class {@link PengelolaTugas}: tambah, urutan, hapus, tandai selesai, dan pengingat.
+ * @author sekarayumaheswari
  */
 public class PengelolaTugasTest {
     private static final LocalDate HARI_INI = LocalDate.of(2026, 12, 7);

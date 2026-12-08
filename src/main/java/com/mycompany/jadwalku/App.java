@@ -15,8 +15,8 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 /**
- * Titik awal aplikasi JadwalKu. Class ini hanya merangkai Model, View, dan Controller
- * (arsitektur MVC), tanpa logika bisnis.
+ * 
+ * @author sekarayumaheswari
  */
 public class App extends Application {
     private static final String JUDUL_JENDELA = "JadwalKu";
@@ -26,11 +26,7 @@ public class App extends Application {
     private PenyimpananData penyimpanan;
     private DataAplikasi data;
 
-    /**
-     * Memuat data tersimpan, membuat View dan Controller, lalu menampilkan jendela.
-     *
-     * @param stage jendela utama JavaFX
-     */
+    
     @Override
     public void start(Stage stage) {
         penyimpanan = new PenyimpananData(PenyimpananData.lokasiBawaan());
@@ -65,11 +61,7 @@ public class App extends Application {
         }
     }
 
-    /**
-     * Menjalankan aplikasi JavaFX.
-     *
-     * @param args argumen baris perintah (tidak dipakai)
-     */
+    
     public static void main(String[] args) {
         launch(args);
     }

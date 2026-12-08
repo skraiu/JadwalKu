@@ -15,10 +15,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
-/**
- * Tampilan halaman Tugas. Hanya mengatur komponen dan teks di layar;
- * semua aturan dan perhitungan ada di Model.
- */
+
 public final class TugasView {
     private static final String TEKS_TOMBOL_TAMBAH = "Tambah Tugas";
     private static final String TEKS_TOMBOL_SIMPAN = "Simpan Perubahan";
@@ -36,9 +33,7 @@ public final class TugasView {
     private final VBox root;
     private LocalDate tanggalTampil = LocalDate.now();
 
-    /**
-     * Menyusun seluruh komponen halaman Tugas.
-     */
+    
     public TugasView() {
         labelPengingat.setMaxWidth(Double.MAX_VALUE);
         siapkanDaftar();
@@ -107,144 +102,84 @@ public final class TugasView {
         }
     }
 
-    /**
-     * Mengambil layout utama halaman untuk dipasang ke jendela.
-     *
-     * @return layout halaman Tugas
-     */
+    
     public VBox getRoot() {
         return root;
     }
 
-    /**
-     * Mengambil teks mata kuliah yang diketik pengguna.
-     *
-     * @return teks mata kuliah
-     */
+    
     public String getMataKuliah() {
         return tfMataKuliah.getText().trim();
     }
 
-    /**
-     * Mengambil teks nama tugas yang diketik pengguna.
-     *
-     * @return teks nama tugas
-     */
+    
     public String getNamaTugas() {
         return tfNamaTugas.getText().trim();
     }
 
-    /**
-     * Mengambil teks tenggat yang diketik pengguna.
-     *
-     * @return teks tenggat
-     */
+   
     public String getTeksTenggat() {
         return tfTenggat.getText().trim();
     }
 
-    /**
-     * Mengambil tugas yang sedang dipilih pada daftar.
-     *
-     * @return tugas terpilih, atau null jika belum ada yang dipilih
-     */
+    
     public Tugas getTugasDipilih() {
         return listTugas.getSelectionModel().getSelectedItem();
     }
 
-    /**
-     * Mengambil tombol Tambah/Simpan agar Controller dapat memasang aksinya.
-     * Teksnya berubah menjadi "Simpan Perubahan" saat mode edit.
-     *
-     * @return tombol Tambah Tugas atau Simpan Perubahan
-     */
+   
     public Button getBtnSimpan() {
         return btnSimpan;
     }
 
-    /**
-     * Mengambil tombol Batal Edit agar Controller dapat memasang aksinya.
-     *
-     * @return tombol Batal Edit
-     */
+   
     public Button getBtnBatal() {
         return btnBatal;
     }
 
-    /**
-     * Mengambil tombol Edit agar Controller dapat memasang aksinya.
-     *
-     * @return tombol Edit Tugas
-     */
+    
     public Button getBtnEdit() {
         return btnEdit;
     }
 
-    /**
-     * Mengambil tombol Tandai Selesai agar Controller dapat memasang aksinya.
-     *
-     * @return tombol Tandai Selesai
-     */
+    
     public Button getBtnSelesai() {
         return btnSelesai;
     }
 
-    /**
-     * Mengambil tombol Hapus agar Controller dapat memasang aksinya.
-     *
-     * @return tombol Hapus Tugas
-     */
+   
     public Button getBtnHapus() {
         return btnHapus;
     }
 
-    /**
-     * Mengosongkan seluruh kolom isian.
-     */
+    
     public void kosongkanForm() {
         tfMataKuliah.clear();
         tfNamaTugas.clear();
         tfTenggat.clear();
     }
 
-    /**
-     * Mengisi kolom isian dengan data sebuah tugas agar dapat diedit.
-     *
-     * @param tugas tugas yang akan diedit
-     */
+   
     public void isiForm(Tugas tugas) {
         tfMataKuliah.setText(tugas.getMataKuliah());
         tfNamaTugas.setText(tugas.getNamaTugas());
         tfTenggat.setText(tugas.getTenggatTeks());
     }
 
-    /**
-     * Mengubah tampilan tombol sesuai mode: tambah atau edit.
-     *
-     * @param modeEdit true jika sedang mengedit tugas
-     */
+    
     public void tampilkanModeEdit(boolean modeEdit) {
         btnSimpan.setText(modeEdit ? TEKS_TOMBOL_SIMPAN : TEKS_TOMBOL_TAMBAH);
         btnBatal.setVisible(modeEdit);
         btnBatal.setManaged(modeEdit);
     }
 
-    /**
-     * Menampilkan daftar tugas pada layar.
-     *
-     * @param daftar tugas yang ditampilkan
-     * @param hariIni tanggal acuan untuk keterangan tenggat dan warna
-     */
+    
     public void tampilkanDaftar(List<Tugas> daftar, LocalDate hariIni) {
         tanggalTampil = hariIni;
         listTugas.getItems().setAll(daftar);
     }
 
-    /**
-     * Menampilkan banner pengingat tenggat.
-     *
-     * @param jumlahMendesak jumlah tugas yang terlewat, jatuh tempo hari ini, atau besok
-     */
+    
     public void tampilkanPengingat(long jumlahMendesak) {
         if (jumlahMendesak > 0) {
             labelPengingat.setText("Pengingat: " + jumlahMendesak + " tugas terlewat, hari ini, atau besok!");

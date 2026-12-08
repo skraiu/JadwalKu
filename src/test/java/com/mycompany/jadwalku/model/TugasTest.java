@@ -9,7 +9,7 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.Test;
 
 /**
- * Pengujian class {@link Tugas}: status tenggat, keterangan, dan validasi data.
+ * @author sekarayumaheswari
  */
 public class TugasTest {
     private static final LocalDate HARI_INI = LocalDate.of(2026, 12, 7);

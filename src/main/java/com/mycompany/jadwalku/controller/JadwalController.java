@@ -11,9 +11,8 @@ import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 
 /**
- * Penghubung antara {@link JadwalView} dan {@link PengelolaJadwal}.
- * Menerima aksi tombol, meneruskannya ke Model, memperbarui tampilan,
- * dan memicu penyimpanan data setiap kali ada perubahan.
+ * 
+ * @author sekarayumaheswari
  */
 public class JadwalController {
     private static final String JUDUL_DATA_TIDAK_VALID = "Data tidak valid";
@@ -23,13 +22,7 @@ public class JadwalController {
     private final Runnable simpanData;
     private JadwalKuliah jadwalDiedit;
 
-    /**
-     * Menghubungkan View dengan Model dan menampilkan data awal.
-     *
-     * @param model pengelola jadwal
-     * @param view tampilan halaman Jadwal Kuliah
-     * @param simpanData aksi yang dijalankan setelah data berubah untuk menyimpan ke berkas
-     */
+    
     public JadwalController(PengelolaJadwal model, JadwalView view, Runnable simpanData) {
         this.model = model;
         this.view = view;

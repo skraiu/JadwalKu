@@ -1,8 +1,8 @@
 package com.mycompany.jadwalku.view;
 
 /**
- * Kumpulan warna dan gaya CSS yang dipakai bersama oleh semua View,
- * supaya tidak ditulis berulang di tiap class.
+ * 
+ * @author sekarayumaheswari
  */
 final class GayaTampilan {
     static final String WARNA_HEADER = "#1e3a8a";
@@ -46,36 +46,19 @@ final class GayaTampilan {
     private GayaTampilan() {
     }
 
-    /**
-     * Membuat gaya tombol berwarna.
-     *
-     * @param warna kode warna latar tombol
-     * @return teks gaya CSS
-     */
+    
     static String tombol(String warna) {
         return "-fx-background-color: " + warna + "; -fx-text-fill: white; -fx-font-weight: bold; "
                 + "-fx-background-radius: 6; -fx-padding: 8 18 8 18; -fx-cursor: hand;";
     }
 
-    /**
-     * Membuat gaya banner pengingat.
-     *
-     * @param latar kode warna latar banner
-     * @param teks kode warna teks banner
-     * @return teks gaya CSS
-     */
+  
     static String banner(String latar, String teks) {
         return "-fx-background-color: " + latar + "; -fx-text-fill: " + teks + "; "
                 + "-fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 12;";
     }
 
-    /**
-     * Membuat gaya teks sel pada daftar.
-     *
-     * @param warna kode warna teks
-     * @param tebal true jika teks dicetak tebal
-     * @return teks gaya CSS
-     */
+    
     static String sel(String warna, boolean tebal) {
         return "-fx-text-fill: " + warna + "; -fx-font-size: 14px; -fx-padding: 8;"
                 + (tebal ? " -fx-font-weight: bold;" : "");

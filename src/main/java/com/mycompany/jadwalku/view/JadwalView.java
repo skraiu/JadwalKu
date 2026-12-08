@@ -16,8 +16,8 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 /**
- * Tampilan halaman Jadwal Kuliah. Hanya mengatur komponen dan teks di layar;
- * semua aturan dan perhitungan ada di Model.
+ * 
+ * @author sekarayumaheswari
  */
 public final class JadwalView {
     private static final String TEKS_TOMBOL_TAMBAH = "Tambah Jadwal";
@@ -37,9 +37,7 @@ public final class JadwalView {
     private final ListView<JadwalKuliah> listJadwal = new ListView<>();
     private final VBox root;
 
-    /**
-     * Menyusun seluruh komponen halaman Jadwal Kuliah.
-     */
+    
     public JadwalView() {
         labelHariIni.setMaxWidth(Double.MAX_VALUE);
         listJadwal.setStyle(GayaTampilan.DAFTAR);
@@ -83,102 +81,58 @@ public final class JadwalView {
         return new HBox(GayaTampilan.JARAK_TOMBOL, btnSimpan, btnBatal, btnEdit, btnHapus);
     }
 
-    /**
-     * Mengambil layout utama halaman untuk dipasang ke jendela.
-     *
-     * @return layout halaman Jadwal Kuliah
-     */
+    
+     
     public VBox getRoot() {
         return root;
     }
 
-    /**
-     * Mengambil teks mata kuliah yang diketik pengguna.
-     *
-     * @return teks mata kuliah
-     */
+   
     public String getMataKuliah() {
         return tfMataKuliah.getText().trim();
     }
 
-    /**
-     * Mengambil hari yang dipilih pengguna.
-     *
-     * @return hari terpilih
-     */
+   
     public Hari getHari() {
         return cbHari.getValue();
     }
 
-    /**
-     * Mengambil teks jam mulai yang diketik pengguna.
-     *
-     * @return teks jam mulai
-     */
+  
     public String getTeksJamMulai() {
         return tfJamMulai.getText().trim();
     }
 
-    /**
-     * Mengambil teks jam selesai yang diketik pengguna.
-     *
-     * @return teks jam selesai
-     */
+   
     public String getTeksJamSelesai() {
         return tfJamSelesai.getText().trim();
     }
 
-    /**
-     * Mengambil teks ruangan yang diketik pengguna.
-     *
-     * @return teks ruangan
-     */
+   
     public String getRuangan() {
         return tfRuangan.getText().trim();
     }
 
-    /**
-     * Mengambil teks nama dosen yang diketik pengguna.
-     *
-     * @return teks nama dosen
-     */
+    
     public String getDosen() {
         return tfDosen.getText().trim();
     }
 
-    /**
-     * Mengambil jadwal yang sedang dipilih pada daftar.
-     *
-     * @return jadwal terpilih, atau null jika belum ada yang dipilih
-     */
+    
     public JadwalKuliah getJadwalDipilih() {
         return listJadwal.getSelectionModel().getSelectedItem();
     }
 
-    /**
-     * Mengambil tombol Tambah/Simpan agar Controller dapat memasang aksinya.
-     * Teksnya berubah menjadi "Simpan Perubahan" saat mode edit.
-     *
-     * @return tombol Tambah Jadwal atau Simpan Perubahan
-     */
+    
     public Button getBtnSimpan() {
         return btnSimpan;
     }
 
-    /**
-     * Mengambil tombol Batal Edit agar Controller dapat memasang aksinya.
-     *
-     * @return tombol Batal Edit
-     */
+   
     public Button getBtnBatal() {
         return btnBatal;
     }
 
-    /**
-     * Mengambil tombol Edit agar Controller dapat memasang aksinya.
-     *
-     * @return tombol Edit Jadwal
-     */
+    
     public Button getBtnEdit() {
         return btnEdit;
     }
@@ -192,9 +146,7 @@ public final class JadwalView {
         return btnHapus;
     }
 
-    /**
-     * Mengosongkan kolom isian teks.
-     */
+    
     public void kosongkanForm() {
         tfMataKuliah.clear();
         tfJamMulai.clear();
@@ -203,11 +155,7 @@ public final class JadwalView {
         tfDosen.clear();
     }
 
-    /**
-     * Mengisi kolom isian dengan data sebuah jadwal agar dapat diedit.
-     *
-     * @param jadwal jadwal yang akan diedit
-     */
+    
     public void isiForm(JadwalKuliah jadwal) {
         tfMataKuliah.setText(jadwal.getMataKuliah());
         cbHari.setValue(jadwal.getWaktu().getHari());
@@ -217,32 +165,19 @@ public final class JadwalView {
         tfDosen.setText(jadwal.getDosen());
     }
 
-    /**
-     * Mengubah tampilan tombol sesuai mode: tambah atau edit.
-     *
-     * @param modeEdit true jika sedang mengedit jadwal
-     */
+    
     public void tampilkanModeEdit(boolean modeEdit) {
         btnSimpan.setText(modeEdit ? TEKS_TOMBOL_SIMPAN : TEKS_TOMBOL_TAMBAH);
         btnBatal.setVisible(modeEdit);
         btnBatal.setManaged(modeEdit);
     }
 
-    /**
-     * Menampilkan daftar jadwal pada layar.
-     *
-     * @param daftar jadwal yang ditampilkan
-     */
+    
     public void tampilkanDaftar(List<JadwalKuliah> daftar) {
         listJadwal.getItems().setAll(daftar);
     }
 
-    /**
-     * Menampilkan banner jadwal kuliah hari ini.
-     *
-     * @param hariIni hari ini
-     * @param jadwalHariIni jadwal yang berlangsung hari ini
-     */
+    
     public void tampilkanJadwalHariIni(Hari hariIni, List<JadwalKuliah> jadwalHariIni) {
         if (jadwalHariIni.isEmpty()) {
             labelHariIni.setText("Tidak ada kuliah hari ini (" + hariIni + ").");

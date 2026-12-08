@@ -1,7 +1,7 @@
 package com.mycompany.jadwalku.model;
 
 /**
- * Status sebuah tugas jika dilihat dari tenggatnya.
+ * @author sekarayumaheswari
  */
 public enum StatusTenggat {
     SELESAI(false),
@@ -16,11 +16,6 @@ public enum StatusTenggat {
         this.mendesak = mendesak;
     }
 
-    /**
-     * Menunjukkan apakah status ini perlu segera diperhatikan.
-     *
-     * @return true jika tugas terlewat, jatuh tempo hari ini, atau besok
-     */
     public boolean isMendesak() {
         return mendesak;
     }

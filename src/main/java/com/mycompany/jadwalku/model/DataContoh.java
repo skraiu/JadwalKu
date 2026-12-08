@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 /**
- * Membuat data contoh agar aplikasi tidak kosong saat pertama kali dibuka.
+ * @author sekarayumaheswari
  */
 public final class DataContoh {
     private static final long KEMARIN = -1;
@@ -13,11 +13,7 @@ public final class DataContoh {
     private DataContoh() {
     }
 
-    /**
-     * Membuat data aplikasi berisi tugas dan jadwal contoh.
-     *
-     * @return data contoh
-     */
+    
     public static DataAplikasi buat() {
         PengelolaTugas pengelolaTugas = new PengelolaTugas();
         PengelolaJadwal pengelolaJadwal = new PengelolaJadwal();

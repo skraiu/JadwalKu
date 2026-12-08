@@ -11,7 +11,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
- * Pengujian class {@link PengelolaJadwal}, {@link WaktuKuliah}, dan {@link Hari}.
+ * @author sekarayumaheswari
  */
 public class PengelolaJadwalTest {
     private final PengelolaJadwal pengelola = new PengelolaJadwal();
